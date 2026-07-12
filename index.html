@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lrn. — flashcards that remember for you</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo" data-nav="decks">lrn<span>.</span></a>
+        <nav>
+            <a href="#" data-nav="decks">Decks</a>
+            <a href="#" data-nav="account" id="nav-account">Account</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Deck list -->
+        <section class="view" id="view-decks">
+            <div class="view-header">
+                <h1>Your decks</h1>
+                <button class="btn btn-primary" id="new-deck-btn">+ New deck</button>
+            </div>
+            <p class="empty-hint" id="decks-empty-hint" hidden>No decks yet — create one to start learning.</p>
+            <div class="deck-grid" id="deck-grid"></div>
+        </section>
+
+        <!-- Single deck editor -->
+        <section class="view" id="view-deck" hidden>
+            <div class="view-header">
+                <button class="btn btn-ghost" data-nav="decks">&larr; Back</button>
+                <h1 id="deck-title">Deck</h1>
+                <div class="view-actions">
+                    <button class="btn btn-primary" id="study-btn">Study</button>
+                    <button class="btn" id="import-deck-btn">Import</button>
+                    <button class="btn" id="export-deck-btn">Export</button>
+                    <button class="btn btn-danger" id="delete-deck-btn">Delete deck</button>
+                </div>
+            </div>
+
+            <form id="card-form" class="card-form">
+                <input type="text" id="card-front-input" placeholder="Front (question)" required>
+                <input type="text" id="card-back-input" placeholder="Back (answer)" required>
+                <button type="submit" class="btn btn-primary">Add card</button>
+            </form>
+
+            <p class="empty-hint" id="cards-empty-hint" hidden>No cards yet — add your first one above.</p>
+            <ul class="card-list" id="card-list"></ul>
+        </section>
+
+        <!-- Study / review session -->
+        <section class="view" id="view-study" hidden>
+            <div class="view-header">
+                <button class="btn btn-ghost" data-nav="decks">&larr; Back</button>
+                <p id="study-progress" class="study-progress"></p>
+            </div>
+
+            <div class="flashcard-wrap">
+                <div class="flashcard" id="flashcard">
+                    <p class="flashcard-face" id="flashcard-front"></p>
+                    <p class="flashcard-face flashcard-back" id="flashcard-back" hidden></p>
+                    <p class="flashcard-hint" id="flashcard-hint">Tap to reveal</p>
+                </div>
+            </div>
+
+            <div class="grade-row" id="grade-row" hidden>
+                <button class="btn grade-again" data-grade="again">Again</button>
+                <button class="btn grade-hard" data-grade="hard">Hard</button>
+                <button class="btn grade-good" data-grade="good">Good</button>
+                <button class="btn grade-easy" data-grade="easy">Easy</button>
+            </div>
+
+            <div class="study-complete" id="study-complete" hidden>
+                <p>🦈 All caught up! No more cards due right now.</p>
+                <button class="btn btn-primary" data-nav="decks">Back to decks</button>
+            </div>
+        </section>
+
+        <!-- Account / auth / sync -->
+        <section class="view" id="view-account" hidden>
+            <div class="account-card">
+                <div id="account-logged-out">
+                    <h2>Sign in to sync your decks</h2>
+                    <p class="muted">Your decks already work fully offline. Sign in to back them up and sync across devices.</p>
+
+                    <form id="login-form" class="auth-form">
+                        <input type="email" id="login-email" placeholder="Email" required autocomplete="email">
+                        <input type="password" id="login-password" placeholder="Password" required autocomplete="current-password">
+                        <button type="submit" class="btn btn-primary">Log in</button>
+                    </form>
+
+                    <form id="register-form" class="auth-form">
+                        <input type="email" id="register-email" placeholder="Email" required autocomplete="email">
+                        <input type="password" id="register-password" placeholder="Password (min 8 characters)" required minlength="8" autocomplete="new-password">
+                        <button type="submit" class="btn">Create account</button>
+                    </form>
+                </div>
+
+                <div id="account-logged-in" hidden>
+                    <h2>Signed in as <span id="account-email"></span></h2>
+                    <p class="muted" id="last-sync-text">Never synced yet.</p>
+                    <div class="view-actions">
+                        <button class="btn btn-primary" id="sync-now-btn">Sync now</button>
+                        <button class="btn btn-danger" id="logout-btn">Log out</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <input type="file" id="import-file-input" accept="application/json" hidden>
+    <div id="toast" class="toast" hidden></div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

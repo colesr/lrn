@@ -1,0 +1,16 @@
+{
+    "name": "lrn-api",
+    "private": true,
+    "version": "1.0.0",
+    "scripts": {
+        "dev": "wrangler dev",
+        "deploy": "wrangler deploy",
+        "migrate:local": "wrangler d1 migrations apply lrn-db --local",
+        "migrate:remote": "wrangler d1 migrations apply lrn-db --remote"
+    },
+    "devDependencies": {
+        "@cloudflare/workers-types": "^5",
+        "typescript": "^5.6.0",
+        "wrangler": "^4.104.0"
+    }
+}
